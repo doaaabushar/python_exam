@@ -1,0 +1,50 @@
+body{
+    display:flex;
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    align-content: center;
+}
+.nav{
+    display: flex;
+    justify-content: space-evenly;
+    border-bottom: 3px solid black;
+    margin-bottom: 20px;
+    gap:50px;
+}
+.nav a{
+    color:black;
+    margin-top:20px;
+}
+.main{
+    padding:10px;
+    border:3px solid black;
+    width:30%;
+}
+.content{
+    margin-top: 10px;
+}
+.links a{
+    color:black;
+    margin-right: 20px;
+    border: 2px solid black;
+    padding:8px;
+}
+.links a:hover{
+    background-color: black;
+    color:white;
+}
+.links{
+    display: flex;
+    font-size: 18px;
+    gap:5px;
+}
+.links a{
+ text-decoration: none;
+ 
+}
+select{
+    margin-top: 15px;
+    padding:5px;
+    border:2px solid black;
+}

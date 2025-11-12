@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Game</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+   <div class="nav">
+        <h3>Welcome {{user.first_name}} {{user.last_name}} </h3>
+        <a href="/log_out">Logout</a>
+    </div>
+    <div class="content">
+        <form action="/edit/{{game.id}}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="game_id" value="{{game.id}}">
+            <div class="row">
+                <label for="game_name">Game Name:</label>
+                <br>
+                <input type="text" name="game_name"  id="game_name" value="{{game.name}}" required> 
+            </div>
+            <div class="row">
+                <label for="gener">Gener:</label>
+                <select name="gener" id="gener" value="{{game.gener}}">
+                    <option value="action">Action</option>
+                    <option value="rgp">RGP</option>
+                    <option value="arcode">Arcode</option>
+                    <option value="adventure">Adventure</option>
+                    <option value="stratgy">Stratgy</option>
+                </select>
+            </div>
+            <div class="row">
+                <label for="release_date">Release Date:</label>
+                <input type="date" name="release_date" value="{{game.release_date|date:'Y-m-d'}}" id="release_date">
+                <i class="fa-regular fa-calendar-days"></i>
+            </div>
+            <div class="row">
+            <label for="desc">Description:</label>
+            <textarea name="desc" id="desc">{{game.desc}}</textarea>
+            </div>
+            <br>
+            <button> Apply </button>
+        </form>
+         {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                <li {% if message.tags %} class="{{message.tags}}" {% endif %}>{{message}}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <form action="/game_info_editable/{{game.id}}" method="post">
+            {% csrf_token %}
+            <button>Cancel</button>
+        </form>
+    </div>
+</body>
+</html>

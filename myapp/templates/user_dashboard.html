@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> User Dashboard </title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+      integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+      crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+      {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="nav">
+        <h3>Welcome {{user.first_name}} {{user.last_name}} </h3>
+        <a href="/log_out">Logout</a>
+    </div>
+    <div class="main">
+        <div class="contnet">
+        <form action="/create_game" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="game_id" value="{{game.id}}">
+            <div class="row">
+                <label for="game_name">Game Name:</label>
+                <input type="text" name="game_name"  id="game_name" required>
+            </div>
+            <div class="row">
+                <label for="gener">Gener:</label>
+                <select name="gener" id="gener">
+                    <option value="action">Action</option>
+                    <option value="rgp">RGP</option>
+                    <option value="arcode">Arcode</option>
+                    <option value="adventure">Adventure</option>
+                    <option value="stratgy">Stratgy</option>
+                </select>
+            </div>
+            <div class="row">
+                <label for="release_date">Release Date:</label>
+                <input type="date" name="release_date" id="release_date">
+                <i class="fa-regular fa-calendar-days icon"></i>
+            </div>
+            <div class="row">
+                <label for="desc">Description:</label>
+                <textarea name="desc" id="desc"></textarea>
+            </div>
+            <br>
+            <button>Create a Game </button>
+        </form>
+        {% if messages %}
+        <ul class="messages">
+            {%for message in messages %}
+            <li {%if message.tags %} class="{{message.tags}}" {% endif %}>{{message}}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li {% if message.tags %} class="{{message.tags}}" {% endif %}>{{message}}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <div class="right_side">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Game</th>
+                    <th scope="col">Gener</th>
+                    <th scope="col">Release Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for game in games %}
+                <tr>
+                    {% if game in owned_games %}
+                    <td><a href="/game_info_editable/{{game.id}}">{{game.name}}</a></td>
+                    {% else %}
+                    <td><a href="/view_game/{{game.id}}">{{game.name}}</a></td>
+                    {% endif %}
+                    <td>{{game.gener}}</td>
+                    <td>{{game.release_date}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    </div>
+</body>
+</html>

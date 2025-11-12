@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Registration</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style1.css' %}">
+</head>
+<body>
+    <div class="contianer">
+     <div class="left_side">
+        <form action="/reg_form" method="post">
+            {% csrf_token %}
+            <div class="row">
+                <label for="first_name">First Name:</label>
+                <input type="text" placeholder="Enter your First name" name="first_name" id="first_name" required>
+            </div>
+            <div class="row">
+                <label for="last_name">Last Name:</label>
+                <input type="text" placeholder="Enter your Last name" name="last_name" id="last_name" required>
+            </div>
+            <div class="row">
+                <label for="email">Email:</label>
+                <input type="email" placeholder="Enter your Email " name="email" id="email" required>
+            </div>
+            <div class="row">
+                <label for="birth_date">BirthDate:</label>
+                <input type="date" name="birth_date" id="birth_date">
+            </div>
+            <div class="row">
+                <label for="password">Password:</label>
+                <input type="password" name="password" id="password" required>
+            </div>
+            <div class="row">
+                <label for="confirm_password">Confirm Password:</label>
+                <input type="password" name="confirm_password" id="confirm_password" required>
+            </div>
+            <div class="row">
+                <label for="avatr">Upload avatar:</label>
+            </div>
+            <button>Create account</button>
+        </form>
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li {% if message.tags %} class="{{message.tags}}" {% endif %}>{{message}}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    <div class="right_side">
+        <form action="/log_in" method="post">
+            {% csrf_token %}
+            <div class="row">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" required>
+            </div>
+            <div class="row">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" required>
+            </div>
+                <button>Log In</button>
+        </form>
+        <P>{{request.session.failed_log_in}}</P>
+    </div>
+    </div>
+</body>
+</html>

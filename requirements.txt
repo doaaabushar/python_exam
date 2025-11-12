@@ -1,0 +1,4 @@
+asgiref==3.10.0
+bcrypt==5.0.0
+Django==5.2.7
+tzdata==2025.2

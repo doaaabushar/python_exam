@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Info</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style2.css' %}">
+</head>
+<body>
+    <div class="main">
+       <div class="nav">
+            <h3>Welcome {{user.first_name}} {{user.last_name}} </h3>
+            <a href="/log_out">Logout</a>
+        </div>
+        <div class="content">
+            <p>Game Name: {{game.name}}</p>
+            <p>Gener: {{game.gener}}</p>
+            <p>Release Date: {{game.release_date}} </p>
+            <p>Description: {{game.desc}} </p>
+            <p>Created By: {{game.created_by.first_name}} {{game.created_by.last_name}}</p>
+        </div>
+        <div class="links">
+            <a href="/game_info_page/{{game.id}}"> Edit</a>
+
+            <a href="/delete_game/{{game.id}}"> Delete</a>
+        </div>
+    </div>
+    
+</body>
+</html>

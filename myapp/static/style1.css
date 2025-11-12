@@ -1,0 +1,51 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;  
+    height: 100vh;        
+    margin:0;
+}
+.contianer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 80px; 
+}
+.left_side{
+    width:50%;
+    margin-left: 40px;
+}
+form{
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    padding:10px;
+}
+.row{
+    margin-bottom: 15px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+label{
+    font-size: 18px;
+    font-weight: 600;
+}
+input{
+    border:1px solid black;
+    padding:10px;
+    margin-left: 8px;
+}
+button{
+    background-color: white;
+    padding:10px;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 10px;
+    cursor: pointer;
+}
+button:hover{
+    background-color: black;
+    color:white;
+
+}

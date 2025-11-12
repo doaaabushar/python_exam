@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Info</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style2.css' %}">
+
+</head>
+<body>
+    <div class="main">
+       <h3>Welcome {{user.first_name}} {{user.last_name}} <a href="/log_out">Logout</a></h3>
+        <div class="content">
+            <p>Game Name: {{game.name}}</p>
+            <p>Gener: {{game.gener}}</p>
+            <p>Release Date: {{game.release_date}} </p>
+            <p>Description: {{game.desc}} </p>
+            <p>Created By: {{game.created_by.first_name}} {{game.created_by.last_name}}</p>
+        </div>
+        <div class="links">
+            {% if game in favorite_games  %}
+                <p class="favorite">This  game is in your favorite</p>
+            {% else %}
+                <a href="/add_favorite/{{game.id}}"> Add to Fav</a>
+            {% endif %}
+            <form action="/rate_game/{{game.id}}" method="post">
+                <input type="hidden" name="game_id" value="{{game.id}}">
+                {% csrf_token %}
+                <label for="rate">Rate</label>
+                <select name="rate" id="rate">
+                    {% for number in numbers%}
+                    <button><option value="{{rate}}">{{number}}</option></button>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
